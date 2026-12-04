@@ -29,4 +29,6 @@ urlpatterns = [
     #path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
     # Si vous avez d'autres URLs d'API dans votre application 'users', vous pouvez les inclure ici
     path('api/users/', include('users.urls')),
+    path('api/articles/', include('articles.urls')),
+    path('api/contact/', include('contact.urls')),
 ]

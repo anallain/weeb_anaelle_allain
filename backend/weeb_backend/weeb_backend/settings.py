@@ -43,6 +43,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'users.apps.UsersConfig',
     'sslserver',
+    'articles.apps.ArticlesConfig',
+    'contact.apps.ContactConfig'
 ]
 
 MIDDLEWARE = [

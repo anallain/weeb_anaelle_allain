@@ -9,15 +9,15 @@ class ArticleSerializer(serializers.ModelSerializer):
     """
     class Meta:
         model = Article
-        fields =['id', 'title', 'author', 'content','is_published', 'created_at']  # Champs à inclure dans le JSON
-        read_only_fields = ["id", "created_at"]     # Non modifiable avec PUT ou PATCH
+        fields =['id', 'title', 'author', 'content','created_at']
+        read_only_fields = ["id", "created_at"]
 
     def validate_title(self, value):
         """
         Vérifie que le titre comporte au moins 5 caractères utiles
         et supprime les espaces inutiles au début et à la fin.
         """
-        cleaned_value = value.strip()   # enlève les espaces
+        cleaned_value = value.strip()
         if len(cleaned_value) < 5:
             raise serializers.ValidationError(
                 "Le titre doit contenir au moins 5 caractères."
@@ -25,24 +25,10 @@ class ArticleSerializer(serializers.ModelSerializer):
         return cleaned_value
 
 
-
-class ArticleListSerializer(serializers.ModelSerializer):
-    """
-    Serializer léger pour la liste des articles.
-    """
-
-    class Meta:
-        model = Article
-        fields = [
-            'id', 'title', 'author', 'created_at',
-        ]
-
-
 class ArticleDetailSerializer(serializers.ModelSerializer):
     """
     Serializer détaillé pour un article.
     """
-
     class Meta:
         model = Article
         fields = [

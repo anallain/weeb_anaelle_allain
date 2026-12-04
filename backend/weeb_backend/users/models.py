@@ -36,7 +36,8 @@ class CustomUser(AbstractUser):
 
     first_name = models.CharField(max_length=50, blank=False, null=False)
     last_name = models.CharField(max_length=50, blank=False, null=False)
-    is_active = models.BinaryField(default=False, blank=False)
+    #is_active = models.BinaryField(default=0, blank=False)
+    is_active = models.BooleanField(default=False, blank=False)
 
     email = models.EmailField(_('adresse email'), unique=True, blank=False)
     USERNAME_FIELD = 'email'

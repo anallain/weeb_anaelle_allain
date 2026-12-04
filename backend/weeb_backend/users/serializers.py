@@ -10,7 +10,10 @@ class UserListSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = CustomUser
-        fields = ['id', 'email', 'first_name', 'last_name', 'is_active', 'is_staff']
+        #fields = ['id', 'email', 'first_name', 'last_name', 'is_active', 'is_staff']
+        #read_only_fields = ['id', 'is_staff', 'is_active']
+        fields = ['id', 'email', 'first_name', 'last_name']
+        read_only_fields = ['id']
 
 
 

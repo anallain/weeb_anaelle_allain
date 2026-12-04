@@ -1,10 +1,14 @@
-from django.urls import path
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
 from . import views
-#from .views import RequestPasswordResetEmailView, PasswordResetConfirmView, UserListView
-from .views import UserListView
+#from .views import RequestPasswordResetEmailView, PasswordResetConfirmView, UserListViewSet
 #from users.views import MyTokenObtainPairView
 #from rest_framework_simplejwt.views import TokenRefreshView
 
+router = DefaultRouter()
+
+router.register(r'', views.UserListViewSet, basename='users')
+
 urlpatterns = [
-    path('userslist/', UserListView.as_view(), name='users_list'),
+    path('', include(router.urls)),
 ]
