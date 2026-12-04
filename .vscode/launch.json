@@ -1,0 +1,17 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python Package: Controle",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "Controle"
+        },
+        {
+            "name": "Python Package: Controle_python",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "Controle_python"
+        }
+    ]
+}
