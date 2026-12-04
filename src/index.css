@@ -3,7 +3,7 @@
     --color-primary: #0f172a;
     --color-secondary: #9333ea;
     --color-secondaryHover: oklch(55.636% 0.25243 301.973 / 0.749);
-    --color-tertiary: #9333ea10;
+    --color-tertiary: oklch(55.754% 0.2526 302.319 / 0.063);
 
     --breakpoint-sm: 480px;
     --breakpoint-md: 768px;
@@ -12,11 +12,11 @@
 }
 
 @layer components {
-    * {
-        color: white;
-    }
     form {
-        color: secondary;
+        color: var(--color-secondary);
+    }
+    button:hover {
+        cursor: pointer;
     }
 }
 
@@ -32,8 +32,7 @@ h2 {
 }
 h3 {
     font-size: 20px;
-    font-weight: 600;
-    /* color: oklch(55.636% 0.25243 301.973 / 0.749); */
+    font-weight: 700;
 }
 h4 {
     font-size: var(--text-lg);
@@ -42,4 +41,11 @@ h4 {
 
 img {
     font-size: 0.2rem;
+}
+
+form {
+    color: var(--color-secondary);
+}
+button:hover {
+    cursor: pointer;
 }
